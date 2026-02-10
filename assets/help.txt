@@ -1,0 +1,35 @@
+
+Visual stories, motion experiments and curated moments.
+https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg
+
+
+Clean code, creative tools and open-source experiments.
+https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg
+
+
+UI concepts, motion studies and visual explorations.
+https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dribbble.svg
+
+
+Thoughts, releases and real-time creative process.
+https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg
+
+
+
+ragmentShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+
+        void main() {
+            vec2 uv = gl_FragCoord.xy / vec2(0, 0);
+
+           f float d = distance(uv, uMouse);
+            float glow = smoothstep(0.6, 0.0, d);
+
+            vec3 base = vec3(0.0003, 0.0004, 0.0001);
+            vec3 accent = vec3(0.06, 0.2, 0.5);
+
+            vec3 color = base + glow * accent * 0.6;
+            gl_FragColor = vec4(color, 1.0);
+        }
+    `,
